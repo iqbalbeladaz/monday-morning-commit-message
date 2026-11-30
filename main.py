@@ -35,6 +35,10 @@ def check_entry(text: str) -> None:
         raise SystemExit("entry is blank")
     if not MIN_CHARS <= len(text) <= MAX_CHARS:
         raise SystemExit(f"entry is {len(text)} characters, gate is 1-200")
+    # The brief asks for one sentence in commit-message voice: a line
+    # break inside the text would make it two lines, not one message.
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must be a single line")
 
 
 def write_entry(text: str) -> Path:
@@ -48,7 +52,8 @@ def write_entry(text: str) -> Path:
 
 def main() -> int:
     check_entry(ENTRY)
-    write_entry(ENTRY)
+    target = write_entry(ENTRY)
+    print(f"{target}: {len(ENTRY)} characters")
     return 0
 
 
